@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sebastian Füle — E-commerce & Product Operations</title>
+<meta name="description" content="Multilingual e-commerce specialist based in Valencia. End-to-end product lifecycle, Contentful CMS, AI-augmented content workflows.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,1,300;9..144,1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --ink: #1a1a1a;
+    --ink-soft: #555049;
+    --rule: #cfc8bd;
+    --accent: #b8451f;
+    --paper: #ebe6dd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(244, 241, 236, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--rule); }
+
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    gap: 2rem;
+  }
+
+  .nav-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+  }
+  .nav-mark em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* Language toggle */
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--rule);
+    padding: 0.25rem;
+    border-radius: 2px;
+  }
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.3rem 0.55rem;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    transition: all 0.2s ease;
+    border-radius: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    line-height: 1;
+  }
+  .lang-toggle button:hover { color: var(--ink); }
+  .lang-toggle button.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .lang-toggle .flag {
+    width: 18px;
+    height: auto;
+    display: block;
+    border-radius: 1px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.08);
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ───── HERO ───── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 0 6rem;
+    position: relative;
+  }
+
+  .hero-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-soft);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s ease forwards;
+  }
+  .hero-meta::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    max-width: 200px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.25s ease forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 300;
+    line-height: 1.4;
+    max-width: 36ch;
+    color: var(--ink-soft);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s ease forwards;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn.primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .hero-corner {
+    position: absolute;
+    top: 50%;
+    right: 2.5rem;
+    transform: translateY(-50%);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    writing-mode: vertical-rl;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeIn 1.2s 1s ease forwards;
+  }
+  @media (max-width: 900px) {
+    .hero-corner { display: none; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 0.7; }
+  }
+
+  /* ───── SECTIONS ───── */
+  section {
+    padding: 6rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    max-width: 22ch;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* ───── ABOUT ───── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  @media (max-width: 800px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .about-meta {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .about-meta dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1.5rem;
+  }
+  .about-meta dt {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    padding-top: 0.15rem;
+  }
+  .about-meta dd {
+    color: var(--ink);
+  }
+
+  .about-prose p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+  .about-prose p:last-child {
+    margin-bottom: 0;
+    color: var(--ink-soft);
+  }
+  .about-prose strong {
+    font-weight: 500;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* ───── CAPABILITIES ───── */
+  .capabilities {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  @media (max-width: 700px) {
+    .capabilities { grid-template-columns: 1fr; }
+  }
+  .cap {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.3s ease;
+  }
+  .cap:hover { background: var(--paper); }
+
+  .cap-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .cap h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.85rem;
+  }
+  .cap p {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ───── EXPERIENCE ───── */
+  .timeline {
+    border-top: 1px solid var(--rule);
+  }
+  .role {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 800px) {
+    .role { grid-template-columns: 1fr; gap: 0.75rem; }
+  }
+
+  .role-period {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    padding-top: 0.4rem;
+  }
+  .role-period span {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-style: normal;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .role-body h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+  .role-body .role-org {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .role-body ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .role-body li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .role-body li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ───── CIVIC ───── */
+  .civic-section {
+    padding: 0;
+  }
+  .civic {
+    background: var(--paper);
+    padding: 6rem 2.5rem;
+  }
+  .civic-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .civic-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+  }
+  @media (max-width: 800px) {
+    .civic-content { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+
+  .civic-prose p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .civic-prose p:last-child { margin-bottom: 0; }
+  .civic-prose strong {
+    color: var(--accent);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .civic-list {
+    list-style: none;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .civic-list li {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .civic-list li:last-child { border-bottom: none; }
+  .civic-list .year {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .civic-list .desc {
+    color: var(--ink-soft);
+  }
+  .civic-list .desc strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ───── SKILLS ───── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 5rem;
+  }
+  @media (max-width: 700px) {
+    .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .skill-group h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-group h3 span {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+    margin-right: 0.5rem;
+  }
+  .skill-group ul {
+    list-style: none;
+  }
+  .skill-group li {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    padding: 0.4rem 0;
+    line-height: 1.5;
+  }
+
+  .lang-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .lang-bar:last-child { border-bottom: none; }
+  .lang-bar .lang {
+    color: var(--ink);
+  }
+  .lang-bar .level {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+
+  /* ───── CONTACT ───── */
+  .contact {
+    text-align: center;
+    padding: 8rem 0 4rem;
+  }
+  .contact .section-title {
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+  .contact-prose {
+    font-family: 'Fraunces', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.5;
+    max-width: 50ch;
+    margin: 0 auto 3rem;
+    color: var(--ink-soft);
+  }
+  .contact-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 4rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2.5rem 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer em {
+    font-family: 'Fraunces', serif;
+  }
+
+  /* Subtle reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <div class="nav-mark">SF<em>.</em></div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#capabilities" data-i18n="nav.cap">Capabilities</a></li>
+        <li><a href="#experience" data-i18n="nav.exp">Experience</a></li>
+        <li><a href="#civic" data-i18n="nav.civic">Civic</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button data-lang="en" class="active">
+          <svg class="flag" viewBox="0 0 60 30" aria-hidden="true">
+            <clipPath id="t"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+            <clipPath id="s"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+            <g clip-path="url(#t)">
+              <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#s)" stroke="#C8102E" stroke-width="4"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+            </g>
+          </svg>
+          <span>EN</span>
+        </button>
+        <button data-lang="es">
+          <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+            <rect width="60" height="40" fill="#AA151B"/>
+            <rect y="10" width="60" height="20" fill="#F1BF00"/>
+          </svg>
+          <span>ES</span>
+        </button>
+        <button data-lang="hu">
+          <svg class="flag" viewBox="0 0 60 30" aria-hidden="true">
+            <rect width="60" height="10" fill="#CD2A3E"/>
+            <rect y="10" width="60" height="10" fill="#fff"/>
+            <rect y="20" width="60" height="10" fill="#436F4D"/>
+          </svg>
+          <span>HU</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1 data-i18n="hero.name">Sebastian<br>Füle<em>.</em></h1>
+    <p class="hero-tagline" data-i18n="hero.tagline">
+      E-commerce product specialist working at the intersection of catalog operations, content systems, and AI-augmented workflows.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn primary" data-i18n="hero.cta">Get in touch →</a>
+      <a href="#contact" class="btn" data-i18n="hero.cv">Download CV</a>
+    </div>
+  </div>
+  <div class="hero-corner" data-i18n="hero.corner">— a portfolio of work in progress</div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <span class="section-label" data-i18n="about.label">01 — About</span>
+    <h2 class="section-title reveal" data-i18n="about.title">A multilingual operator with a <em>research-trained mind.</em></h2>
+
+    <div class="about-grid reveal">
+      <div class="about-meta">
+        <dl>
+          <dt data-i18n="about.based">Based in</dt><dd data-i18n="about.basedV">Valencia, Spain</dd>
+          <dt data-i18n="about.origin">Origin</dt><dd data-i18n="about.originV">Budapest, Hungary</dd>
+          <dt data-i18n="about.edu">Education</dt><dd data-i18n="about.eduV">BA Political Science, Corvinus University</dd>
+          <dt data-i18n="about.lang">Languages</dt><dd>EN · HU · DE · ES</dd>
+          <dt data-i18n="about.open">Open to</dt><dd data-i18n="about.openV">E-commerce, PIM, Content Ops, Product Roles</dd>
+        </dl>
+      </div>
+      <div class="about-prose">
+        <p data-i18n="about.p1">
+          I run the <strong>full product lifecycle</strong> for niche supplier portfolios in international e-commerce — from sourcing and onboarding through CMS publishing, supplier coordination, and data quality.
+        </p>
+        <p data-i18n="about.p2">
+          Over the past year I've onboarded <strong>500+ SKUs</strong> at Helloprint, built category landing pages in Contentful, and developed an AI-augmented content workflow that combines Gemini, GPT, and Claude with Adobe Photoshop and InDesign.
+        </p>
+        <p data-i18n="about.p3">
+          Before e-commerce, I worked in EU VAT compliance at KPMG and in fraud prevention for an international neobank. The common thread: high-volume analytical work where attention to detail isn't a soft skill — it's the whole job.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="container">
+    <span class="section-label" data-i18n="cap.label">02 — Capabilities</span>
+    <h2 class="section-title reveal" data-i18n="cap.title">What I <em>actually do</em>, day to day.</h2>
+
+    <div class="capabilities reveal">
+      <article class="cap">
+        <div class="cap-num">i.</div>
+        <h3 data-i18n="cap.1.h">Product Onboarding at Scale</h3>
+        <p data-i18n="cap.1.p">End-to-end SKU onboarding through research, validation, and CMS publishing. 500+ products live across an international platform in under a year.</p>
+      </article>
+      <article class="cap">
+        <div class="cap-num">ii.</div>
+        <h3 data-i18n="cap.2.h">Headless CMS &amp; Light HTML</h3>
+        <p data-i18n="cap.2.p">Built and shipped category landing pages in Contentful, including custom HTML where standard blocks fall short. Comfortable in PIM-style workflows.</p>
+      </article>
+      <article class="cap">
+        <div class="cap-num">iii.</div>
+        <h3 data-i18n="cap.3.h">AI-Augmented Workflow</h3>
+        <p data-i18n="cap.3.p">Multi-model production stack: Gemini for visuals, GPT for on-page text and localization, Claude for workflow logic — including a custom price-and-quantity calculator.</p>
+      </article>
+      <article class="cap">
+        <div class="cap-num">iv.</div>
+        <h3 data-i18n="cap.4.h">Adobe Production Tools</h3>
+        <p data-i18n="cap.4.p">Photoshop for custom product icons and image editing. InDesign for print templates that visualize printable areas on physical products.</p>
+      </article>
+      <article class="cap">
+        <div class="cap-num">v.</div>
+        <h3 data-i18n="cap.5.h">Supplier &amp; Cross-Border Coordination</h3>
+        <p data-i18n="cap.5.p">Single point of contact for niche print partners across EU markets, from product selection through launch and data discrepancy resolution.</p>
+      </article>
+      <article class="cap">
+        <div class="cap-num">vi.</div>
+        <h3 data-i18n="cap.6.h">Analytical Foundation</h3>
+        <p data-i18n="cap.6.p">EU VAT compliance at KPMG and fraud prevention at an international neobank. Independent decision-making on flagged cases under regulatory deadlines.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <span class="section-label" data-i18n="exp.label">03 — Experience</span>
+    <h2 class="section-title reveal" data-i18n="exp.title">Three years across <em>three countries.</em></h2>
+
+    <div class="timeline reveal">
+      <article class="role">
+        <div class="role-period">
+          <span data-i18n="exp.current">Current</span>
+          <span data-i18n="exp.r1.date" style="display:inline; font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 0.95rem;">July 2025 — June 2026</span>
+        </div>
+        <div class="role-body">
+          <h3 data-i18n="exp.r1.h">E-commerce Product Specialist</h3>
+          <p class="role-org" data-i18n="exp.r1.org">weWow (assigned to Helloprint) · Valencia</p>
+          <ul>
+            <li data-i18n="exp.r1.b1">Owner of full product lifecycle for niche supplier portfolio on Helloprint's international platform</li>
+            <li data-i18n="exp.r1.b2">Onboarded 500+ SKUs to live catalog through cross-functional research, data validation, and CMS publishing</li>
+            <li data-i18n="exp.r1.b3">Built category landing pages in Contentful with custom HTML where layout requirements demanded it</li>
+            <li data-i18n="exp.r1.b4">Developed an AI-augmented content workflow combining Gemini, GPT, and Claude with Adobe creative tools</li>
+            <li data-i18n="exp.r1.b5">Managed supplier relationships across EU markets; owned data quality for assigned catalog segments</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div class="role-period">
+          <span data-i18n="exp.r2.date" style="font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 0.95rem;">June 2025</span>
+        </div>
+        <div class="role-body">
+          <h3 data-i18n="exp.r2.h">B2B Sales Research</h3>
+          <p class="role-org" data-i18n="exp.r2.org">weWow · Valencia</p>
+          <ul>
+            <li data-i18n="exp.r2.b1">Internal research period within weWow on B2B partnership prospects</li>
+            <li data-i18n="exp.r2.b2">Contributed to a deal subsequently closed by the sales team</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div class="role-period">
+          <span data-i18n="exp.r3.date" style="font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 0.95rem;">Nov 2024 — June 2025</span>
+        </div>
+        <div class="role-body">
+          <h3 data-i18n="exp.r3.h">Fraud Prevention Analyst &amp; Customer Support</h3>
+          <p class="role-org" data-i18n="exp.r3.org">weWow (assigned to international neobank) · Valencia</p>
+          <ul>
+            <li data-i18n="exp.r3.b1">Frontline fraud prevention and risk assessment for an international neobank's customer base</li>
+            <li data-i18n="exp.r3.b2">Customer support across email, chat, and phone</li>
+            <li data-i18n="exp.r3.b3">Independent decision-making on flagged cases during night shifts with minimal supervision</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div class="role-period">
+          <span data-i18n="exp.r4.date" style="font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 0.95rem;">2023 — 2024</span>
+        </div>
+        <div class="role-body">
+          <h3 data-i18n="exp.r4.h">Quality Controller</h3>
+          <p class="role-org" data-i18n="exp.r4.org">BMW Group · Munich</p>
+          <ul>
+            <li data-i18n="exp.r4.b1">Short-term production-line role during relocation from Hungary to Spain</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div class="role-period">
+          <span data-i18n="exp.r5.date" style="font-style: italic; text-transform: none; letter-spacing: 0; color: var(--ink-soft); font-family: 'Fraunces', serif; font-size: 0.95rem;">2022 — 2023</span>
+        </div>
+        <div class="role-body">
+          <h3 data-i18n="exp.r5.h">VAT Analyst</h3>
+          <p class="role-org" data-i18n="exp.r5.org">KPMG Global Services Hungary · Budapest</p>
+          <ul>
+            <li data-i18n="exp.r5.b1">Preparation and submission of VAT returns for Nordic and Baltic tax authorities</li>
+            <li data-i18n="exp.r5.b2">Applied EU VAT regulations across multiple client jurisdictions</li>
+            <li data-i18n="exp.r5.b3">Delivered under strict regulatory deadlines in a high-volume compliance environment</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CIVIC -->
+<section id="civic" class="civic-section">
+  <div class="civic">
+    <div class="civic-inner">
+      <span class="section-label" data-i18n="civic.label">04 — Civic</span>
+      <h2 class="section-title reveal" data-i18n="civic.title">A decade of <em>public engagement.</em></h2>
+
+      <div class="civic-content reveal">
+        <div class="civic-prose">
+          <p data-i18n="civic.p1">
+            Throughout university I was an active volunteer in Hungarian opposition politics — door-to-door canvassing, signature collection, voter database work, and coalition coordination across multiple campaigns.
+          </p>
+          <p data-i18n="civic.p2">
+            In May 2021, I was among the founding signatories of the <strong>99 Mozgalom</strong>, a cross-party civic movement launched by Budapest mayor Gergely Karácsony. My name appears on the publicly listed founders list.
+          </p>
+        </div>
+        <ul class="civic-list">
+          <li>
+            <span class="year" data-i18n="civic.e1.y">May 2021</span>
+            <span class="desc" data-i18n="civic.e1.d"><strong>99 Mozgalom</strong> — Founding signatory of the cross-party civic movement (publicly listed)</span>
+          </li>
+          <li>
+            <span class="year" data-i18n="civic.e2.y">2021</span>
+            <span class="desc" data-i18n="civic.e2.d"><strong>Field volunteer, Bács-Kiskun</strong> — 3-week intensive project; 1,000+ direct voter contacts to verify and clean county-level voter records</span>
+          </li>
+          <li>
+            <span class="year" data-i18n="civic.e3.y">2019 — 2021</span>
+            <span class="desc" data-i18n="civic.e3.d"><strong>Grassroots campaigning</strong> — Door-to-door canvassing, signature collection, and event organization in Budapest and Bács-Kiskun</span>
+          </li>
+          <li>
+            <span class="year" data-i18n="civic.e4.y">2019</span>
+            <span class="desc" data-i18n="civic.e4.d"><strong>Baja mayoral campaign</strong> — Coalition fieldwork in the cross-party effort that elected Klára Nyirati</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <span class="section-label" data-i18n="skills.label">05 — Skills</span>
+    <h2 class="section-title reveal" data-i18n="skills.title">Tools, languages, <em>and certifications.</em></h2>
+
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h3><span>i.</span><span data-i18n="skills.g1.h">E-commerce &amp; CMS</span></h3>
+        <ul>
+          <li data-i18n="skills.g1.l1">Contentful (headless CMS)</li>
+          <li data-i18n="skills.g1.l2">Product catalog &amp; PIM workflows</li>
+          <li data-i18n="skills.g1.l3">Light HTML editing</li>
+          <li data-i18n="skills.g1.l4">Product onboarding lifecycle</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3><span>ii.</span><span data-i18n="skills.g2.h">AI &amp; Design</span></h3>
+        <ul>
+          <li data-i18n="skills.g2.l1">Multi-model AI workflow (Gemini, GPT, Claude)</li>
+          <li data-i18n="skills.g2.l2">Adobe Photoshop — image editing, custom icons</li>
+          <li data-i18n="skills.g2.l3">Adobe InDesign — print template layout</li>
+          <li data-i18n="skills.g2.l4">Prompt engineering in production contexts</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3><span>iii.</span><span data-i18n="skills.g3.h">Data &amp; Analysis</span></h3>
+        <ul>
+          <li data-i18n="skills.g3.l1">Advanced Excel (analysis, cleanup, validation)</li>
+          <li data-i18n="skills.g3.l2">Pattern recognition for risk &amp; fraud contexts</li>
+          <li data-i18n="skills.g3.l3">Research-driven data preparation</li>
+          <li data-i18n="skills.g3.l4">EU regulatory frameworks (VAT, GDPR-aware)</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3><span>iv.</span><span data-i18n="skills.g4.h">Languages</span></h3>
+        <ul>
+          <li class="lang-bar"><span class="lang" data-i18n="skills.g4.en">English</span><span class="level" data-i18n="skills.g4.enL">C2 — professional fluency</span></li>
+          <li class="lang-bar"><span class="lang" data-i18n="skills.g4.hu">Hungarian</span><span class="level" data-i18n="skills.g4.huL">Native</span></li>
+          <li class="lang-bar"><span class="lang" data-i18n="skills.g4.de">German</span><span class="level" data-i18n="skills.g4.deL">B2 — working</span></li>
+          <li class="lang-bar"><span class="lang" data-i18n="skills.g4.es">Spanish</span><span class="level" data-i18n="skills.g4.esL">B1 — functional</span></li>
+        </ul>
+      </div>
+
+      <div class="skill-group" style="grid-column: 1 / -1;">
+        <h3><span>v.</span><span data-i18n="skills.g5.h">Certifications</span></h3>
+        <ul>
+          <li data-i18n="skills.g5.l1">KPMG Global Services Hungary — Certification in VAT Compliance and Tax-Return Preparation (2023)</li>
+          <li data-i18n="skills.g5.l2">Starbucks Coffee Company — Certified Barista and Shift Leader (2022)</li>
+          <li data-i18n="skills.g5.l3">Driving License — Category B</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <span class="section-label" data-i18n="contact.label">06 — Contact</span>
+    <h2 class="section-title reveal" data-i18n="contact.title">Let's <em>talk.</em></h2>
+    <p class="contact-prose reveal" data-i18n="contact.prose">
+      Currently based in Valencia. Open to e-commerce, product operations, content systems, and PIM roles across Spain and remote-EU.
+    </p>
+    <div class="contact-actions reveal" id="contact-actions">
+      <button type="button" class="btn primary" id="email-btn" data-i18n="contact.email">Reveal email</button>
+      <a href="https://www.linkedin.com/in/fule-sebestyen/" class="btn" target="_blank" rel="noopener" data-i18n="contact.li">LinkedIn →</a>
+      <!-- CV buttons inserted by JS based on language -->
+    </div>
+
+    <footer>
+      <div data-i18n="footer.left">© 2026 Sebastian Füle</div>
+      <div data-i18n="footer.right"><em>Designed and built — Valencia</em></div>
+    </footer>
+  </div>
+</section>
+
+<script>
+  // ───── i18n dictionaries ─────
+  const i18n = {
+    en: {
+      htmlLang: 'en',
+      'nav.about': 'About',
+      'nav.cap': 'Capabilities',
+      'nav.exp': 'Experience',
+      'nav.civic': 'Civic',
+      'nav.skills': 'Skills',
+      'nav.contact': 'Contact',
+
+      'hero.name': 'Sebastian<br>Füle<em>.</em>',
+      'hero.tagline': 'E-commerce product specialist working at the intersection of catalog operations, content systems, and AI-augmented workflows.',
+      'hero.cta': 'Get in touch →',
+      'hero.cv': 'View CV',
+      'hero.corner': '— a portfolio of work in progress',
+
+      'about.label': '01 — About',
+      'about.title': 'A multilingual operator with a <em>research-trained mind.</em>',
+      'about.based': 'Based in',
+      'about.basedV': 'Valencia, Spain',
+      'about.origin': 'Origin',
+      'about.originV': 'Budapest, Hungary',
+      'about.edu': 'Education',
+      'about.eduV': 'BA Political Science, Corvinus University',
+      'about.lang': 'Languages',
+      'about.open': 'Open to',
+      'about.openV': 'E-commerce, PIM, Content Ops, Product Roles',
+      'about.p1': 'I run the <strong>full product lifecycle</strong> for niche supplier portfolios in international e-commerce — from sourcing and onboarding through CMS publishing, supplier coordination, and data quality.',
+      'about.p2': "Over the past year I've onboarded <strong>500+ SKUs</strong> at Helloprint, built category landing pages in Contentful, and developed an AI-augmented content workflow that combines Gemini, GPT, and Claude with Adobe Photoshop and InDesign.",
+      'about.p3': "Before e-commerce, I worked in EU VAT compliance at KPMG and in fraud prevention for an international neobank. The common thread: high-volume analytical work where attention to detail isn't a soft skill — it's the whole job.",
+
+      'cap.label': '02 — Capabilities',
+      'cap.title': 'What I <em>actually do</em>, day to day.',
+      'cap.1.h': 'Product Onboarding at Scale',
+      'cap.1.p': 'End-to-end SKU onboarding through research, validation, and CMS publishing. 500+ products live across an international platform in under a year.',
+      'cap.2.h': 'Headless CMS & Light HTML',
+      'cap.2.p': 'Built and shipped category landing pages in Contentful, including custom HTML where standard blocks fall short. Comfortable in PIM-style workflows.',
+      'cap.3.h': 'AI-Augmented Workflow',
+      'cap.3.p': 'Multi-model production stack: Gemini for visuals, GPT for on-page text and localization, Claude for workflow logic — including a custom price-and-quantity calculator.',
+      'cap.4.h': 'Adobe Production Tools',
+      'cap.4.p': 'Photoshop for custom product icons and image editing. InDesign for print templates that visualize printable areas on physical products.',
+      'cap.5.h': 'Supplier & Cross-Border Coordination',
+      'cap.5.p': 'Single point of contact for niche print partners across EU markets, from product selection through launch and data discrepancy resolution.',
+      'cap.6.h': 'Analytical Foundation',
+      'cap.6.p': 'EU VAT compliance at KPMG and fraud prevention at an international neobank. Independent decision-making on flagged cases under regulatory deadlines.',
+
+      'exp.label': '03 — Experience',
+      'exp.title': 'Three years across <em>three countries.</em>',
+      'exp.current': 'Current',
+      'exp.r1.date': 'July 2025 — June 2026',
+      'exp.r1.h': 'E-commerce Product Specialist',
+      'exp.r1.org': 'weWow (assigned to Helloprint) · Valencia',
+      'exp.r1.b1': "Owner of full product lifecycle for niche supplier portfolio on Helloprint's international platform",
+      'exp.r1.b2': 'Onboarded 500+ SKUs to live catalog through cross-functional research, data validation, and CMS publishing',
+      'exp.r1.b3': 'Built category landing pages in Contentful with custom HTML where layout requirements demanded it',
+      'exp.r1.b4': 'Developed an AI-augmented content workflow combining Gemini, GPT, and Claude with Adobe creative tools',
+      'exp.r1.b5': 'Managed supplier relationships across EU markets; owned data quality for assigned catalog segments',
+      'exp.r2.date': 'June 2025',
+      'exp.r2.h': 'B2B Sales Research',
+      'exp.r2.org': 'weWow · Valencia',
+      'exp.r2.b1': 'Internal research period within weWow on B2B partnership prospects',
+      'exp.r2.b2': 'Contributed to a deal subsequently closed by the sales team',
+      'exp.r3.date': 'Nov 2024 — June 2025',
+      'exp.r3.h': 'Fraud Prevention Analyst & Customer Support',
+      'exp.r3.org': 'weWow (assigned to international neobank) · Valencia',
+      'exp.r3.b1': "Frontline fraud prevention and risk assessment for an international neobank's customer base",
+      'exp.r3.b2': 'Customer support across email, chat, and phone',
+      'exp.r3.b3': 'Independent decision-making on flagged cases during night shifts with minimal supervision',
+      'exp.r4.date': '2023 — 2024',
+      'exp.r4.h': 'Quality Controller',
+      'exp.r4.org': 'BMW Group · Munich',
+      'exp.r4.b1': 'Short-term production-line role during relocation from Hungary to Spain',
+      'exp.r5.date': '2022 — 2023',
+      'exp.r5.h': 'VAT Analyst',
+      'exp.r5.org': 'KPMG Global Services Hungary · Budapest',
+      'exp.r5.b1': 'Preparation and submission of VAT returns for Nordic and Baltic tax authorities',
+      'exp.r5.b2': 'Applied EU VAT regulations across multiple client jurisdictions',
+      'exp.r5.b3': 'Delivered under strict regulatory deadlines in a high-volume compliance environment',
+
+      'civic.label': '04 — Civic',
+      'civic.title': 'A decade of <em>public engagement.</em>',
+      'civic.p1': 'Throughout university I was an active volunteer in Hungarian opposition politics — door-to-door canvassing, signature collection, voter database work, and coalition coordination across multiple campaigns.',
+      'civic.p2': 'In May 2021, I was among the founding signatories of the <strong>99 Mozgalom</strong>, a cross-party civic movement launched by Budapest mayor Gergely Karácsony. My name appears on the publicly listed founders list.',
+      'civic.e1.y': 'May 2021',
+      'civic.e1.d': '<strong>99 Mozgalom</strong> — Founding signatory of the cross-party civic movement (publicly listed)',
+      'civic.e2.y': '2021',
+      'civic.e2.d': '<strong>Field volunteer, Bács-Kiskun</strong> — 3-week intensive project; 1,000+ direct voter contacts to verify and clean county-level voter records',
+      'civic.e3.y': '2019 — 2021',
+      'civic.e3.d': '<strong>Grassroots campaigning</strong> — Door-to-door canvassing, signature collection, and event organization in Budapest and Bács-Kiskun',
+      'civic.e4.y': '2019',
+      'civic.e4.d': '<strong>Baja mayoral campaign</strong> — Coalition fieldwork in the cross-party effort that elected Klára Nyirati',
+
+      'skills.label': '05 — Skills',
+      'skills.title': 'Tools, languages, <em>and certifications.</em>',
+      'skills.g1.h': 'E-commerce & CMS',
+      'skills.g1.l1': 'Contentful (headless CMS)',
+      'skills.g1.l2': 'Product catalog & PIM workflows',
+      'skills.g1.l3': 'Light HTML editing',
+      'skills.g1.l4': 'Product onboarding lifecycle',
+      'skills.g2.h': 'AI & Design',
+      'skills.g2.l1': 'Multi-model AI workflow (Gemini, GPT, Claude)',
+      'skills.g2.l2': 'Adobe Photoshop — image editing, custom icons',
+      'skills.g2.l3': 'Adobe InDesign — print template layout',
+      'skills.g2.l4': 'Prompt engineering in production contexts',
+      'skills.g3.h': 'Data & Analysis',
+      'skills.g3.l1': 'Advanced Excel (analysis, cleanup, validation)',
+      'skills.g3.l2': 'Pattern recognition for risk & fraud contexts',
+      'skills.g3.l3': 'Research-driven data preparation',
+      'skills.g3.l4': 'EU regulatory frameworks (VAT, GDPR-aware)',
+      'skills.g4.h': 'Languages',
+      'skills.g4.en': 'English',
+      'skills.g4.enL': 'C2 — professional fluency',
+      'skills.g4.hu': 'Hungarian',
+      'skills.g4.huL': 'Native',
+      'skills.g4.de': 'German',
+      'skills.g4.deL': 'B2 — working',
+      'skills.g4.es': 'Spanish',
+      'skills.g4.esL': 'B1 — functional',
+      'skills.g5.h': 'Certifications',
+      'skills.g5.l1': 'KPMG Global Services Hungary — Certification in VAT Compliance and Tax-Return Preparation (2023)',
+      'skills.g5.l2': 'Starbucks Coffee Company — Certified Barista and Shift Leader (2022)',
+      'skills.g5.l3': 'Driving License — Category B',
+
+      'contact.label': '06 — Contact',
+      'contact.title': "Let's <em>talk.</em>",
+      'contact.prose': 'Currently based in Valencia. Open to e-commerce, product operations, content systems, and PIM roles across Spain and remote-EU.',
+      'contact.li': 'LinkedIn →',
+      'contact.email': 'Reveal email',
+      'contact.cv1': 'View CV (PDF)',
+      'footer.left': '© 2026 Sebastian Füle',
+      'footer.right': '<em>Designed and built — Valencia</em>',
+    },
+
+    es: {
+      htmlLang: 'es',
+      'nav.about': 'Perfil',
+      'nav.cap': 'Capacidades',
+      'nav.exp': 'Experiencia',
+      'nav.civic': 'Cívica',
+      'nav.skills': 'Habilidades',
+      'nav.contact': 'Contacto',
+
+      'hero.name': 'Sebastian<br>Füle<em>.</em>',
+      'hero.tagline': 'Especialista de producto en e-commerce, en la intersección entre operaciones de catálogo, sistemas de contenido y flujos de trabajo aumentados con IA.',
+      'hero.cta': 'Contactar →',
+      'hero.cv': 'Ver CV',
+      'hero.corner': '— un portfolio en progreso',
+
+      'about.label': '01 — Perfil',
+      'about.title': 'Un operador multilingüe con <em>formación en investigación.</em>',
+      'about.based': 'Ubicación',
+      'about.basedV': 'Valencia, España',
+      'about.origin': 'Origen',
+      'about.originV': 'Budapest, Hungría',
+      'about.edu': 'Formación',
+      'about.eduV': 'Grado en Ciencias Políticas, Universidad Corvinus',
+      'about.lang': 'Idiomas',
+      'about.open': 'Abierto a',
+      'about.openV': 'E-commerce, PIM, operaciones de contenido, roles de producto',
+      'about.p1': 'Gestiono el <strong>ciclo completo del producto</strong> para portfolios de proveedores especializados en e-commerce internacional — desde la selección y el onboarding hasta la publicación en CMS, la coordinación con proveedores y el control de calidad de los datos.',
+      'about.p2': 'Durante el último año he incorporado <strong>más de 500 SKUs</strong> en Helloprint, he creado páginas de aterrizaje de categoría en Contentful, y he desarrollado un flujo de trabajo de contenido aumentado con IA que combina Gemini, GPT y Claude con Adobe Photoshop e InDesign.',
+      'about.p3': 'Antes del e-commerce, trabajé en cumplimiento de IVA en la UE en KPMG y en prevención del fraude para un neobanco internacional. El hilo común: trabajo analítico de alto volumen donde la atención al detalle no es una habilidad blanda — es el trabajo entero.',
+
+      'cap.label': '02 — Capacidades',
+      'cap.title': 'Lo que <em>hago de verdad</em>, día a día.',
+      'cap.1.h': 'Onboarding de producto a escala',
+      'cap.1.p': 'Onboarding completo de SKUs mediante investigación, validación y publicación en CMS. Más de 500 productos publicados en una plataforma internacional en menos de un año.',
+      'cap.2.h': 'CMS Headless y HTML',
+      'cap.2.p': 'Páginas de aterrizaje de categoría creadas y publicadas en Contentful, con HTML personalizado cuando los bloques estándar no eran suficientes. Cómodo con flujos de trabajo PIM.',
+      'cap.3.h': 'Flujo de trabajo con IA',
+      'cap.3.p': 'Stack de producción multimodelo: Gemini para visuales, GPT para textos en página y localización, Claude para lógica de flujo — incluida una calculadora propia de precio y cantidad.',
+      'cap.4.h': 'Herramientas Adobe de producción',
+      'cap.4.p': 'Photoshop para iconos de producto personalizados y edición de imagen. InDesign para plantillas de impresión que visualizan las áreas imprimibles en productos físicos.',
+      'cap.5.h': 'Coordinación con proveedores en la UE',
+      'cap.5.p': 'Punto de contacto único para socios de impresión especializados en mercados de la UE, desde la selección de producto hasta el lanzamiento y la resolución de discrepancias en los datos.',
+      'cap.6.h': 'Base analítica',
+      'cap.6.p': 'Cumplimiento de IVA en la UE en KPMG y prevención del fraude en un neobanco internacional. Toma de decisiones independiente en casos marcados, bajo plazos regulatorios.',
+
+      'exp.label': '03 — Experiencia',
+      'exp.title': 'Tres años en <em>tres países.</em>',
+      'exp.current': 'Actual',
+      'exp.r1.date': 'Julio 2025 — Junio 2026',
+      'exp.r1.h': 'Especialista de Producto E-commerce',
+      'exp.r1.org': 'weWow (asignado a Helloprint) · Valencia',
+      'exp.r1.b1': 'Responsable del ciclo completo de producto para un portfolio de proveedores especializados en la plataforma internacional de Helloprint',
+      'exp.r1.b2': 'Onboarding de más de 500 SKUs al catálogo en producción mediante investigación interfuncional, validación de datos y publicación en CMS',
+      'exp.r1.b3': 'Páginas de aterrizaje de categoría creadas en Contentful, con HTML personalizado cuando el diseño lo requería',
+      'exp.r1.b4': 'Flujo de trabajo de contenido aumentado con IA, combinando Gemini, GPT y Claude con herramientas creativas de Adobe',
+      'exp.r1.b5': 'Gestión de relaciones con proveedores en mercados de la UE; control de calidad de datos para los segmentos de catálogo asignados',
+      'exp.r2.date': 'Junio 2025',
+      'exp.r2.h': 'Investigación de Ventas B2B',
+      'exp.r2.org': 'weWow · Valencia',
+      'exp.r2.b1': 'Periodo de investigación interno en weWow sobre prospectos de partnership B2B',
+      'exp.r2.b2': 'Contribución a un acuerdo cerrado posteriormente por el equipo de ventas',
+      'exp.r3.date': 'Nov 2024 — Junio 2025',
+      'exp.r3.h': 'Analista de Prevención de Fraude y Atención al Cliente',
+      'exp.r3.org': 'weWow (asignado a neobanco internacional) · Valencia',
+      'exp.r3.b1': 'Prevención de fraude y evaluación de riesgo en primera línea para los clientes de un neobanco internacional',
+      'exp.r3.b2': 'Atención al cliente por email, chat y teléfono',
+      'exp.r3.b3': 'Toma de decisiones independiente en casos marcados durante turnos nocturnos con supervisión mínima',
+      'exp.r4.date': '2023 — 2024',
+      'exp.r4.h': 'Controlador de Calidad',
+      'exp.r4.org': 'BMW Group · Múnich',
+      'exp.r4.b1': 'Rol breve en línea de producción durante la mudanza de Hungría a España',
+      'exp.r5.date': '2022 — 2023',
+      'exp.r5.h': 'Analista de IVA',
+      'exp.r5.org': 'KPMG Global Services Hungary · Budapest',
+      'exp.r5.b1': 'Preparación y presentación de declaraciones de IVA para autoridades fiscales nórdicas y bálticas',
+      'exp.r5.b2': 'Aplicación del marco regulatorio de IVA de la UE en múltiples jurisdicciones de cliente',
+      'exp.r5.b3': 'Entregas bajo plazos regulatorios estrictos en un entorno de cumplimiento de alto volumen',
+
+      'civic.label': '04 — Cívica',
+      'civic.title': 'Una década de <em>compromiso público.</em>',
+      'civic.p1': 'Durante la universidad fui voluntario activo en la oposición política húngara — campañas puerta a puerta, recogida de firmas, trabajo sobre bases de datos electorales y coordinación de coaliciones en distintas campañas.',
+      'civic.p2': 'En mayo de 2021 fui uno de los firmantes fundadores del <strong>99 Mozgalom</strong>, un movimiento cívico interpartidista lanzado por el alcalde de Budapest, Gergely Karácsony. Mi nombre aparece en la lista pública de fundadores.',
+      'civic.e1.y': 'Mayo 2021',
+      'civic.e1.d': '<strong>99 Mozgalom</strong> — Firmante fundador del movimiento cívico interpartidista (lista pública)',
+      'civic.e2.y': '2021',
+      'civic.e2.d': '<strong>Voluntario de campo, Bács-Kiskun</strong> — Proyecto intensivo de 3 semanas; más de 1.000 contactos directos con votantes para verificar y limpiar registros electorales a nivel provincial',
+      'civic.e3.y': '2019 — 2021',
+      'civic.e3.d': '<strong>Trabajo de campo</strong> — Campañas puerta a puerta, recogida de firmas y organización de eventos en Budapest y Bács-Kiskun',
+      'civic.e4.y': '2019',
+      'civic.e4.d': '<strong>Campaña a la alcaldía de Baja</strong> — Trabajo de coalición en el esfuerzo interpartidista que eligió a Klára Nyirati',
+
+      'skills.label': '05 — Habilidades',
+      'skills.title': 'Herramientas, idiomas <em>y certificaciones.</em>',
+      'skills.g1.h': 'E-commerce y CMS',
+      'skills.g1.l1': 'Contentful (CMS headless)',
+      'skills.g1.l2': 'Catálogo de producto y flujos PIM',
+      'skills.g1.l3': 'Edición HTML',
+      'skills.g1.l4': 'Ciclo de onboarding de producto',
+      'skills.g2.h': 'IA y Diseño',
+      'skills.g2.l1': 'Flujo de trabajo IA multimodelo (Gemini, GPT, Claude)',
+      'skills.g2.l2': 'Adobe Photoshop — edición de imagen, iconos personalizados',
+      'skills.g2.l3': 'Adobe InDesign — plantillas de impresión',
+      'skills.g2.l4': 'Prompt engineering en contextos de producción',
+      'skills.g3.h': 'Datos y Análisis',
+      'skills.g3.l1': 'Excel avanzado (análisis, limpieza, validación)',
+      'skills.g3.l2': 'Reconocimiento de patrones en contextos de fraude y riesgo',
+      'skills.g3.l3': 'Preparación de datos basada en investigación',
+      'skills.g3.l4': 'Marcos regulatorios de la UE (IVA, GDPR)',
+      'skills.g4.h': 'Idiomas',
+      'skills.g4.en': 'Inglés',
+      'skills.g4.enL': 'C2 — fluidez profesional',
+      'skills.g4.hu': 'Húngaro',
+      'skills.g4.huL': 'Nativo',
+      'skills.g4.de': 'Alemán',
+      'skills.g4.deL': 'B2 — funcional',
+      'skills.g4.es': 'Español',
+      'skills.g4.esL': 'B1 — funcional',
+      'skills.g5.h': 'Certificaciones',
+      'skills.g5.l1': 'KPMG Global Services Hungary — Certificación en cumplimiento de IVA y preparación de declaraciones (2023)',
+      'skills.g5.l2': 'Starbucks Coffee Company — Barista certificado y Shift Leader (2022)',
+      'skills.g5.l3': 'Permiso de conducir — Categoría B',
+
+      'contact.label': '06 — Contacto',
+      'contact.title': '<em>Hablemos.</em>',
+      'contact.prose': 'Actualmente en Valencia. Abierto a roles de e-commerce, operaciones de producto, sistemas de contenido y PIM en España y remoto-UE.',
+      'contact.li': 'LinkedIn →',
+      'contact.email': 'Mostrar email',
+      'contact.cv1': 'Ver CV (PDF)',
+      'footer.left': '© 2026 Sebastian Füle',
+      'footer.right': '<em>Diseñado y construido — Valencia</em>',
+    },
+
+    hu: {
+      htmlLang: 'hu',
+      'nav.about': 'Bemutatkozás',
+      'nav.cap': 'Kompetenciák',
+      'nav.exp': 'Tapasztalat',
+      'nav.civic': 'Közélet',
+      'nav.skills': 'Készségek',
+      'nav.contact': 'Kapcsolat',
+
+      'hero.name': 'Füle<br>Sebestyén<em>.</em>',
+      'hero.tagline': 'E-kereskedelmi termékspecialista, aki a katalóguskezelés, tartalomrendszerek és MI-vel támogatott munkafolyamatok metszéspontján dolgozik.',
+      'hero.cta': 'Kapcsolatfelvétel →',
+      'hero.cv': 'Önéletrajz megtekintése',
+      'hero.corner': '— folyamatban lévő portfólió',
+
+      'about.label': '01 — Bemutatkozás',
+      'about.title': 'Többnyelvű operatív szakember, <em>kutatói gondolkodással.</em>',
+      'about.based': 'Lakhely',
+      'about.basedV': 'Valencia, Spanyolország',
+      'about.origin': 'Származás',
+      'about.originV': 'Budapest, Magyarország',
+      'about.edu': 'Tanulmányok',
+      'about.eduV': 'BA Politikatudomány, Corvinus Egyetem',
+      'about.lang': 'Nyelvek',
+      'about.open': 'Nyitott',
+      'about.openV': 'E-kereskedelem, PIM, tartalomoperáció, termékszerepkörök',
+      'about.p1': 'Nemzetközi e-kereskedelmi platformon kezelem a <strong>teljes termékéletciklust</strong> egy szűk beszállítói portfólióra — a beszerzéstől és a termékfeltöltéstől a CMS-ben való publikálásig, a beszállítói koordinációig és az adatminőség biztosításáig.',
+      'about.p2': 'Az elmúlt évben a Helloprintnél <strong>több mint 500 SKU-t</strong> töltöttem fel, kategória-célzott landing oldalakat építettem Contentfulben, és kidolgoztam egy MI-vel támogatott tartalomelőállítási munkafolyamatot, amely a Gemini, a GPT és a Claude modelleket köti össze az Adobe Photoshoppal és InDesignnel.',
+      'about.p3': 'Az e-kereskedelem előtt EU-s áfa-megfelelőséggel foglalkoztam a KPMG-nél, valamint csalásmegelőzéssel egy nemzetközi neobanknál. A közös pont: nagy volumenű, elemző munka, ahol a részletekre figyelés nem puha készség, hanem maga a feladat.',
+
+      'cap.label': '02 — Kompetenciák',
+      'cap.title': 'Amit a <em>napi munkámban végzek.</em>',
+      'cap.1.h': 'Termékfeltöltés nagy léptékben',
+      'cap.1.p': 'Teljes körű SKU-feltöltés kutatás, validálás és CMS-publikálás útján. 500+ termék került élesbe egy nemzetközi platformon kevesebb mint egy év alatt.',
+      'cap.2.h': 'Headless CMS és HTML',
+      'cap.2.p': 'Kategória-célzott landing oldalak építése és élesítése Contentfulben, a sablon-blokkokon túlmutató egyedi HTML-szerkesztéssel. PIM-jellegű munkafolyamatokban otthonosan mozgom.',
+      'cap.3.h': 'MI-vel támogatott munkafolyamat',
+      'cap.3.p': 'Több modellt egyesítő produkciós stack: Gemini a vizuális anyagokhoz, GPT a szövegekhez és lokalizációhoz, Claude a folyamatlogikához — beleértve egy saját ár- és mennyiségkalkulátort.',
+      'cap.4.h': 'Adobe produkciós eszközök',
+      'cap.4.p': 'Photoshop egyedi termékikonokhoz és képszerkesztéshez. InDesign a fizikai termékek nyomtatható területeit megjelenítő nyomtatási sablonokhoz.',
+      'cap.5.h': 'Beszállítói és határon átnyúló koordináció',
+      'cap.5.p': 'Egyszemélyi kontaktpont szűk piaci nyomtatáspartnerek felé EU-s piacokon, a termékkiválasztástól az élesítésig és az adat-eltérések rendezéséig.',
+      'cap.6.h': 'Elemzői háttér',
+      'cap.6.p': 'EU-s áfa-megfelelőség a KPMG-nél, csalásmegelőzés egy nemzetközi neobanknál. Önálló döntéshozatal jelölt eseteknél, szigorú szabályozói határidők mellett.',
+
+      'exp.label': '03 — Tapasztalat',
+      'exp.title': 'Három év, <em>három ország.</em>',
+      'exp.current': 'Jelenleg',
+      'exp.r1.date': '2025. július — 2026. június',
+      'exp.r1.h': 'E-kereskedelmi Termékspecialista',
+      'exp.r1.org': 'weWow (kihelyezve a Helloprinthez) · Valencia',
+      'exp.r1.b1': 'Teljes termékéletciklusért való felelősség egy szűk beszállítói portfólióra a Helloprint nemzetközi platformján',
+      'exp.r1.b2': '500+ SKU feltöltése az élő katalógusba kutatás, adatvalidálás és CMS-publikálás útján',
+      'exp.r1.b3': 'Kategória-célzott landing oldalak építése Contentfulben, egyedi HTML-szerkesztéssel a komplexebb elrendezésekhez',
+      'exp.r1.b4': 'MI-vel támogatott tartalomelőállítási munkafolyamat kialakítása a Gemini, GPT és Claude modellekre, valamint az Adobe kreatív eszközeire építve',
+      'exp.r1.b5': 'Beszállítói kapcsolatok kezelése EU-s piacokon; az adatminőség biztosítása a hozzám rendelt katalógus-szegmensekben',
+      'exp.r2.date': '2025. június',
+      'exp.r2.h': 'B2B Sales Research',
+      'exp.r2.org': 'weWow · Valencia',
+      'exp.r2.b1': 'Belső kutatási időszak a weWow-nál B2B partnerségi lehetőségek feltárására',
+      'exp.r2.b2': 'Hozzájárulás egy később lezárt értékesítési ügylethez',
+      'exp.r3.date': '2024. november — 2025. június',
+      'exp.r3.h': 'Csalásmegelőzési elemző és ügyfélszolgálati munkatárs',
+      'exp.r3.org': 'weWow (kihelyezve nemzetközi neobankhoz) · Valencia',
+      'exp.r3.b1': 'Első vonalbeli csalásmegelőzés és kockázatértékelés egy nemzetközi neobank ügyfélkörére',
+      'exp.r3.b2': 'Ügyfélszolgálat email, chat és telefonos csatornákon',
+      'exp.r3.b3': 'Önálló döntéshozatal jelölt eseteknél éjszakai műszakban, minimális felügyelettel',
+      'exp.r4.date': '2023 — 2024',
+      'exp.r4.h': 'Minőségellenőr',
+      'exp.r4.org': 'BMW Group · München',
+      'exp.r4.b1': 'Rövid távú gyártósori szerep a Magyarországról Spanyolországba költözés időszakában',
+      'exp.r5.date': '2022 — 2023',
+      'exp.r5.h': 'Áfa-elemző',
+      'exp.r5.org': 'KPMG Global Services Hungary · Budapest',
+      'exp.r5.b1': 'Áfa-bevallások előkészítése és benyújtása skandináv és balti adóhatóságokhoz',
+      'exp.r5.b2': 'EU-s áfa-szabályozás alkalmazása több ügyfél-jurisdikcióban',
+      'exp.r5.b3': 'Szigorú szabályozói határidők melletti munka magas volumenű megfelelőségi környezetben',
+
+      'civic.label': '04 — Közélet',
+      'civic.title': 'Egy évtized <em>közéleti szerepvállalás.</em>',
+      'civic.p1': 'Egyetemi éveim alatt aktív önkéntes voltam a magyar ellenzéki politika oldalán — házról házra járó kampány, aláírásgyűjtés, választói adatbázisok rendezése és koalíciós koordináció több kampányban.',
+      'civic.p2': '2021 májusában a <strong>99 Mozgalom</strong> alapító aláírói között szerepeltem, amely Karácsony Gergely főpolgármester által indított pártközi civil mozgalom. A nevem a nyilvánosan közzétett alapítói listán szerepel.',
+      'civic.e1.y': '2021. május',
+      'civic.e1.d': '<strong>99 Mozgalom</strong> — A pártközi civil mozgalom alapító aláírója (nyilvános lista)',
+      'civic.e2.y': '2021',
+      'civic.e2.d': '<strong>Terepi önkéntes, Bács-Kiskun</strong> — 3 hetes intenzív projekt; több mint 1000 közvetlen választói kontakt megyei szintű választói nyilvántartás ellenőrzéséhez és tisztításához',
+      'civic.e3.y': '2019 — 2021',
+      'civic.e3.d': '<strong>Terepi kampánymunka</strong> — Házról házra járó kampány, aláírásgyűjtés és rendezvényszervezés Budapesten és Bács-Kiskun megyében',
+      'civic.e4.y': '2019',
+      'civic.e4.d': '<strong>Bajai polgármester-választási kampány</strong> — Koalíciós terepmunka a pártközi összefogásban, amely Nyirati Klárát juttatta győzelemre',
+
+      'skills.label': '05 — Készségek',
+      'skills.title': 'Eszközök, nyelvek <em>és tanúsítványok.</em>',
+      'skills.g1.h': 'E-kereskedelem és CMS',
+      'skills.g1.l1': 'Contentful (headless CMS)',
+      'skills.g1.l2': 'Termékkatalógus és PIM-munkafolyamatok',
+      'skills.g1.l3': 'HTML-szerkesztés',
+      'skills.g1.l4': 'Termékfeltöltési életciklus',
+      'skills.g2.h': 'MI és Design',
+      'skills.g2.l1': 'Több modellt egyesítő MI-munkafolyamat (Gemini, GPT, Claude)',
+      'skills.g2.l2': 'Adobe Photoshop — képszerkesztés, egyedi ikonok',
+      'skills.g2.l3': 'Adobe InDesign — nyomtatási sablonok',
+      'skills.g2.l4': 'Prompt-tervezés produkciós környezetben',
+      'skills.g3.h': 'Adatok és elemzés',
+      'skills.g3.l1': 'Haladó Excel (elemzés, tisztítás, validálás)',
+      'skills.g3.l2': 'Mintázatfelismerés kockázati és csalási kontextusban',
+      'skills.g3.l3': 'Kutatás-alapú adat-előkészítés',
+      'skills.g3.l4': 'EU-s szabályozási keretek (áfa, GDPR-tudatos)',
+      'skills.g4.h': 'Nyelvek',
+      'skills.g4.en': 'Angol',
+      'skills.g4.enL': 'C2 — szakmai szintű',
+      'skills.g4.hu': 'Magyar',
+      'skills.g4.huL': 'Anyanyelvi',
+      'skills.g4.de': 'Német',
+      'skills.g4.deL': 'B2 — munkaképes',
+      'skills.g4.es': 'Spanyol',
+      'skills.g4.esL': 'B1 — funkcionális',
+      'skills.g5.h': 'Tanúsítványok',
+      'skills.g5.l1': 'KPMG Global Services Hungary — Áfa-megfelelőségi és bevalláskészítési tanúsítvány (2023)',
+      'skills.g5.l2': 'Starbucks Coffee Company — Tanúsított barista és műszakvezető (2022)',
+      'skills.g5.l3': 'Vezetői engedély — B kategória',
+
+      'contact.label': '06 — Kapcsolat',
+      'contact.title': '<em>Beszéljünk.</em>',
+      'contact.prose': 'Jelenleg Valenciában. Nyitott vagyok budapesti pozíciókra: kutatás, elemzés, közpolitika és közszektor — valamint e-kereskedelmi szerepkörökre is.',
+      'contact.li': 'LinkedIn →',
+      'contact.email': 'Email megjelenítése',
+      'contact.cv1': 'Önéletrajz megtekintése (HU)',
+      'contact.cv2': 'CV megtekintése (EN)',
+      'footer.left': '© 2026 Füle Sebestyén',
+      'footer.right': '<em>Tervezve és építve — Valencia</em>',
+    }
+  };
+
+  // ───── CV file mapping ─────
+  // Files must sit next to index.html when deployed.
+  const cvFiles = {
+    en: [{ label: i18n.en['contact.cv1'], file: 'CV_Sebastian_Fule_Valencia_EN.pdf' }],
+    es: [{ label: i18n.es['contact.cv1'], file: 'CV_Sebastian_Fule_Valencia_EN.pdf' }],
+    hu: [
+      { label: i18n.hu['contact.cv1'], file: 'CV_Fule_Sebestyen_Budapest_HU.pdf' },
+      { label: i18n.hu['contact.cv2'], file: 'CV_Sebestyen_Fule_Budapest_EN.pdf' }
+    ]
+  };
+
+  // ───── Email obfuscation ─────
+  // Address split into pieces so HTML scrapers never see it whole.
+  const emailParts = ['sebestyenfule', 'gmail', 'com'];
+  const buildEmail = () => emailParts[0] + '@' + emailParts[1] + '.' + emailParts[2];
+
+  let emailRevealed = false;
+  const emailBtn = document.getElementById('email-btn');
+  emailBtn.addEventListener('click', () => {
+    const email = buildEmail();
+    if (!emailRevealed) {
+      // First click — reveal the address as text on the button
+      emailBtn.textContent = email;
+      emailRevealed = true;
+    } else {
+      // Second click — open mail client
+      window.location.href = 'mailto:' + email;
+    }
+  });
+
+  // ───── i18n apply ─────
+  function setLanguage(lang) {
+    const dict = i18n[lang] || i18n.en;
+    document.documentElement.lang = dict.htmlLang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    // Rebuild CV buttons in contact section
+    const actions = document.getElementById('contact-actions');
+    // Remove old CV buttons
+    actions.querySelectorAll('[data-cv]').forEach(b => b.remove());
+    // Add new ones
+    cvFiles[lang].forEach(cv => {
+      const a = document.createElement('a');
+      a.href = cv.file;
+      a.className = 'btn';
+      a.setAttribute('data-cv', '1');
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener');
+      a.textContent = cv.label;
+      actions.appendChild(a);
+    });
+
+    // Active state on toggle
+    document.querySelectorAll('.lang-toggle button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+
+    // Wire the hero "Download CV" button to the first CV in the list, opening in new tab
+    const heroCvBtn = document.querySelector('.hero-actions a[data-i18n="hero.cv"]');
+    if (heroCvBtn && cvFiles[lang][0]) {
+      heroCvBtn.href = cvFiles[lang][0].file;
+      heroCvBtn.setAttribute('target', '_blank');
+      heroCvBtn.setAttribute('rel', 'noopener');
+      heroCvBtn.removeAttribute('download');
+    }
+
+    // Reset email button to localized "Reveal email" label on every language change
+    const ebtn = document.getElementById('email-btn');
+    if (ebtn) {
+      ebtn.textContent = dict['contact.email'];
+      emailRevealed = false;
+    }
+
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  // ───── Init ─────
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  // Pick saved language, browser language, or default to EN
+  let initialLang = 'en';
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved && i18n[saved]) {
+      initialLang = saved;
+    } else {
+      const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (i18n[nav]) initialLang = nav;
+    }
+  } catch (e) {}
+  setLanguage(initialLang);
+
+  // Nav border on scroll
+  const navEl = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
